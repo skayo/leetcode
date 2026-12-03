@@ -1,11 +1,14 @@
 class Solution(object):
     def climbStairs(self, n):
-        """
-        :type n: int
-        :rtype: int
-        """
-
         if n <= 2:
             return n
 
-        return self.climbStairs(n-1) + self.climbStairs(n-2)
+        one = 1
+        two = 2
+
+        for i in range(3, n + 1):
+            current = one + two
+            one = two
+            two = current
+
+        return two
